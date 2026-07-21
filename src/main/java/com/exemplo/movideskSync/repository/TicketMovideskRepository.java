@@ -1,6 +1,6 @@
-package com.exemplo.movideskwebhook.repository;
+package com.exemplo.movideskSync.repository;
 
-import com.exemplo.movideskwebhook.model.TicketMovidesk;
+import com.exemplo.movideskSync.model.TicketMovidesk;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

@@ -1,7 +1,7 @@
-package com.exemplo.movideskwebhook.controller;
+package com.exemplo.movideskSync.controller;
 
-import com.exemplo.movideskwebhook.model.TicketMovidesk;
-import com.exemplo.movideskwebhook.repository.TicketMovideskRepository;
+import com.exemplo.movideskSync.model.TicketMovidesk;
+import com.exemplo.movideskSync.repository.TicketMovideskRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

@@ -1,7 +1,7 @@
-package com.exemplo.movideskwebhook.service;
+package com.exemplo.movideskSync.service;
 
-import com.exemplo.movideskwebhook.model.TicketMovidesk;
-import com.exemplo.movideskwebhook.repository.TicketMovideskRepository;
+import com.exemplo.movideskSync.model.TicketMovidesk;
+import com.exemplo.movideskSync.repository.TicketMovideskRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
-package com.exemplo.movideskwebhook.service;
+package com.exemplo.movideskSync.service;
 
-import com.exemplo.movideskwebhook.client.MovideskClient;
+import com.exemplo.movideskSync.client.MovideskClient;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

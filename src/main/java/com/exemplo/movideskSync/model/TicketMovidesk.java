@@ -1,4 +1,4 @@
-package com.exemplo.movideskwebhook.model;
+package com.exemplo.movideskSync.model;
 
 import jakarta.persistence.*;
 

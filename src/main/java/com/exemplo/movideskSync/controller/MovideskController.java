@@ -1,7 +1,7 @@
-package com.exemplo.movideskwebhook.controller;
+package com.exemplo.movideskSync.controller;
 
-import com.exemplo.movideskwebhook.client.MovideskClient;
-import com.exemplo.movideskwebhook.service.TicketTxtService;
+import com.exemplo.movideskSync.client.MovideskClient;
+import com.exemplo.movideskSync.service.TicketTxtService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.validation.constraints.NotBlank;
@@ -18,13 +18,13 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/webhooks/movidesk")
-public class MovideskWebhookController {
+public class MovideskController {
 
     private final TicketTxtService ticketTxtService;
     private final MovideskClient movideskClient;
     private final ObjectMapper objectMapper;
 
-    public MovideskWebhookController(
+    public MovideskController(
             TicketTxtService ticketTxtService,
             MovideskClient movideskClient,
             ObjectMapper objectMapper

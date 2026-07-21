@@ -1,4 +1,4 @@
-package com.exemplo.movideskwebhook.client;
+package com.exemplo.movideskSync.client;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.springframework.beans.factory.annotation.Value;

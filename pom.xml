@@ -13,7 +13,7 @@
     </parent>
 
     <groupId>com.exemplo</groupId>
-    <artifactId>movidesk-webhook-sql-final</artifactId>
+    <artifactId>movidesk-Sync</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>movidesk-webhook-sql-final</name>
     <description>Consulta tickets reais no Movidesk, filtra Qualidade/Desenvolvimento, salva em banco SQL e gera TXT</description>

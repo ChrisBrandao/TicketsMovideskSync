@@ -1,13 +1,25 @@
-# Movidesk Webhook SQL Final
+# Movidesk Ticket Exporter
 
-Sistema Java/Spring Boot para:
+Sistema desenvolvido em **Java + Spring Boot** para integração com a API do Movidesk.
 
-- consultar tickets reais no Movidesk via token;
-- filtrar somente:
-  - tickets da Qualidade em teste;
-  - tickets do Desenvolvimento em desenvolvimento;
-- salvar os tickets filtrados em banco SQL;
-- gerar TXT no padrão:
+O projeto realiza consultas de tickets, aplica filtros específicos, salva os dados em banco SQL e gera arquivos TXT com os chamados encontrados.
+
+## Tecnologias utilizadas
+
+* Java
+* Spring Boot
+* Spring Data JPA
+* H2 Database
+* Maven
+* API REST
+* Postman
+
+## Funcionalidades
+
+* Consultar tickets reais do Movidesk utilizando token de acesso;
+* Filtrar tickets específicos por equipe e status;
+* Salvar os tickets filtrados em banco SQL;
+* Gerar arquivo TXT no formato:
 
 ```text
 TICKET | TITULO | TECNICO_RESPONSAVEL
@@ -15,9 +27,11 @@ TICKET | TITULO | TECNICO_RESPONSAVEL
 123456 | Erro no PDV ao finalizar venda | João Silva
 ```
 
-## Filtro aplicado
+## Filtros aplicados
 
 ### Qualidade
+
+São considerados tickets da Qualidade quando:
 
 ```text
 ownerTeam = Qualidade
@@ -27,55 +41,102 @@ justification contém "em teste"
 
 ### Desenvolvimento
 
+São considerados tickets do Desenvolvimento quando:
+
 ```text
 ownerTeam = Desenvolvimento
 status = Desenvolvimento
 ```
 
-## Como rodar
+## Como executar
 
-1. Abra `src/main/resources/application.properties`.
-2. Coloque o token em:
+### 1. Configurar o token do Movidesk
+
+Abra o arquivo:
+
+```text
+src/main/resources/application.properties
+```
+
+Informe o token:
 
 ```properties
 app.movidesk.token=COLE_SEU_TOKEN_AQUI
 ```
 
-3. Rode pela IDE ou pelo terminal:
+### 2. Executar a aplicação
+
+Pela IDE ou pelo terminal:
 
 ```bash
 mvn spring-boot:run
 ```
 
-4. Teste se está online:
+A aplicação será iniciada na porta:
 
 ```text
+8084
+```
+
+## Testando a aplicação
+
+### Verificar se está online
+
+```http
 GET http://localhost:8084/webhooks/movidesk/health
 ```
 
-5. Exporte:
+### Exportar tickets
 
-```text
+```http
 POST http://localhost:8084/webhooks/movidesk/exportar
 ```
 
-No Postman, use `Body: none`.
+No Postman, utilize:
 
-## Ver resultado
+```text
+Body: none
+```
 
-TXT:
+## Consultando resultados
+
+### Arquivo TXT gerado
+
+Após a exportação, o arquivo será criado em:
 
 ```text
 data/tickets_movidesk_reais.txt
 ```
 
-Banco:
+Exemplo:
 
 ```text
+123456 | Erro no PDV ao finalizar venda | João Silva
+```
+
+### Consultas via API
+
+Todos os tickets salvos:
+
+```http
 GET http://localhost:8084/tickets-db
+```
+
+Tickets da Qualidade:
+
+```http
 GET http://localhost:8084/tickets-db/qualidade
+```
+
+Tickets do Desenvolvimento:
+
+```http
 GET http://localhost:8084/tickets-db/desenvolvimento
 ```
+
+## Banco de dados
+
+A aplicação utiliza H2 Database para persistência local.
 
 Console H2:
 
@@ -83,7 +144,7 @@ Console H2:
 http://localhost:8084/h2-console
 ```
 
-Configuração H2:
+Configuração:
 
 ```text
 JDBC URL: jdbc:h2:file:./data/movidesk-db
@@ -93,4 +154,11 @@ Password: deixe vazio
 
 ## Segurança
 
-Este sistema consulta o Movidesk usando apenas GET. Ele não altera, não apaga, não comenta e não finaliza tickets.
+A aplicação realiza somente consultas na API do Movidesk utilizando requisições GET.
+
+Ela não realiza nenhuma alteração nos tickets, como:
+
+* editar chamados;
+* excluir tickets;
+* adicionar comentários;
+* finalizar atendimentos.

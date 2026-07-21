@@ -1,12 +1,12 @@
-package com.exemplo.movideskwebhook;
+package com.exemplo.movideskSync;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class MovideskWebhookRealTxtApplication {
+public class MovideskTxtApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(MovideskWebhookRealTxtApplication.class, args);
+        SpringApplication.run(MovideskTxtApplication.class, args);
     }
 }
