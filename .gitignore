@@ -1,0 +1,13 @@
+# Build
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Dados locais (banco H2 e TXT exportado)
+data/
+
+# Segredos
+.env
